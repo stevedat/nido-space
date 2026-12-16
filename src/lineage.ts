@@ -8,8 +8,8 @@ import {
 } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { isApprovedSpaceFolder, isSafeNidoChild } from './manifest'
-import { isInsideRoot, normalizeRelPosix, realOrResolved } from './path-safety'
+import { isApprovedSpaceFolder, isSafeNidoChild } from './manifest.js'
+import { isInsideRoot, normalizeRelPosix, realOrResolved } from './path-safety.js'
 import {
   NIDO_DIR,
   SPACE_LINEAGE_FILE,
@@ -19,7 +19,7 @@ import {
   type SpaceLineage,
   type SpaceLineageEntry,
   type SpaceLineageStatus,
-} from './types'
+} from './types.js'
 
 interface Sha256CacheEntry {
   ino: bigint

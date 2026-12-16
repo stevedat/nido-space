@@ -5,20 +5,20 @@ import {
   isSafeNidoChild,
   readSpaceManifest,
   resolveEffectiveRole,
-} from './manifest'
+} from './manifest.js'
 import {
   isDirectorySafe,
   isInsideRoot,
   normalizeRelPosix,
   realOrResolved,
   resolveTargetWithRealAncestor,
-} from './path-safety'
+} from './path-safety.js'
 import {
   NIDO_DIR,
   SPACE_MANIFEST_FILE,
   type SpaceWriteBoundaryDecision,
   type SpaceWriteBoundaryOptions,
-} from './types'
+} from './types.js'
 
 /**
  * Code-enforced write-boundary authorization check for Local Spaces.

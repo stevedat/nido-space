@@ -1,13 +1,17 @@
 {
   "name": "@nido/space",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "Apache-2.0",
+  "author": "Nido Holdings",
   "type": "module",
   "description": "Local-first .nido/ Space specification, SHA-256 source lineage, verification checklists, domain starter presets, and code-enforced write-boundary authorization (zero runtime dependencies)",
   "homepage": "https://github.com/stevedat/nido-space",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/stevedat/nido-space.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stevedat/nido-space/issues"
   },
   "keywords": [
     "nido",
@@ -20,21 +24,36 @@
     "lineage",
     "write-boundary"
   ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "LICENSE",
     "NOTICE",
     "README.md",
     "SPEC.md",
-    "src"
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "dist"
   ],
   "exports": {
-    ".": "./src/index.ts",
-    "./path-safety": "./src/path-safety.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./path-safety": {
+      "types": "./dist/path-safety.d.ts",
+      "import": "./dist/path-safety.js",
+      "default": "./dist/path-safety.js"
+    }
   },
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"

@@ -1,4 +1,4 @@
-import type { SpacePresetId, SpacePresetInfo } from './types'
+import type { SpacePresetId, SpacePresetInfo } from './types.js'
 
 export const SPACE_PRESETS: readonly SpacePresetInfo[] = [
   {

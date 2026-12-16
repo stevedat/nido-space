@@ -1,6 +1,10 @@
 # @nido/space
 
-Local-first **`.nido/` Space** specification and zero-dependency Node.js engine shared across **NidoOffice**, **NidoOS**, **NidoHub**, and **NidoAgent**.
+[![CI](https://github.com/stevedat/nido-space/actions/workflows/ci.yml/badge.svg)](https://github.com/stevedat/nido-space/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
+[![Node >=22.12](https://img.shields.io/badge/node-%3E%3D22.12.0-brightgreen.svg)](./package.json)
+
+Local-first **`.nido/` Space** specification and zero-dependency Node.js engine shared across **[NidoOffice](https://office.nido-holdings.com)**, **NidoOS**, **NidoHub**, and **NidoAgent**.
 
 Licensed under **Apache-2.0** (`Copyright 2026 Nido Holdings`).
 
@@ -27,22 +31,24 @@ my-project/
 └── 04_Archive/         # role: archive  (read-only and hidden from AI retrieval by default)
 ```
 
-## Core Capabilities
+## Installation
 
-- **Zero runtime dependencies:** Pure Node.js (`node:crypto`, `node:fs`, `node:path`), no Electron or database coupling.
-- **Code-enforced write boundaries (`evaluateSpaceWriteBoundary` / `assertSpaceWriteAllowed`):**
-  - Blocks overwrites of existing `source` and `archive` files.
-  - Blocks creating **new** files inside `source` or `archive` folder rules.
-  - Blocks any write inside `.nido/` metadata paths (existing or non-existent).
-  - Optionally locks `template` files/folders (`allowTemplates: false`).
-  - Resolves real paths via nearest existing ancestor (`realpathSync.native`) to prevent symlink escapes even on non-existent targets.
-- **SHA-256 Content-Hash Lineage (`snapshotSpaceLineage` / `inspectSpaceLineage`):**
-  - Detects `fresh`, `modified`, and `missing` sources using SHA-256 content hashes.
-  - Uses nanosecond-precision `BigIntStats` (`ino`, `size`, `mtimeNs`, `ctimeNs`) in-memory memoization so repeated checks avoid re-hashing unchanged large PDFs.
-- **Domain Starter Presets (`initLocalSpaceFromPreset`):**
-  - Non-destructive scaffolds for `dossier`, `contract`, `accounting`, `hr`, `education`, and `custom`.
-- **Verification Checklists (`readSpaceChecklist` / `saveSpaceChecklist` / `renderChecklistMarkdown`):**
-  - Tracks `ok | partial | missing | conflict | waiting_external` requirements with `blocking` flags and file references.
+`@nido/space` is distributed as a standard ESM package (`dist/*.js` + `dist/*.d.ts`) with **zero runtime dependencies** (`Node >= 22.12.0`).
+
+Install directly from GitHub (pinned to a release tag):
+
+```bash
+npm install github:stevedat/nido-space#v0.1.1
+```
+
+Or develop / test locally:
+
+```bash
+git clone https://github.com/stevedat/nido-space.git
+cd nido-space
+npm ci
+npm run typecheck && npm run build && npm test
+```
 
 ## Quick Start
 
@@ -83,4 +89,36 @@ assertSpaceWriteAllowed(`${spaceDir}/01_Van_ban_cho_ky/draft.docx`, approvedRoot
 })
 ```
 
-See [SPEC.md](./SPEC.md) for the full `.nido/` schema v1 specification and security model.
+## API Overview
+
+| Area | Primary Exports | Purpose |
+| :--- | :--- | :--- |
+| **Space Inspection & Init** | `inspectLocalSpace`, `initLocalSpaceFromPreset`, `initLocalSpace`, `updateLocalSpace` | Non-destructively initialize, inspect, and update `.nido/space.json` & `.nido/guide.md` |
+| **Write-Boundary Guard** | `evaluateSpaceWriteBoundary`, `assertSpaceWriteAllowed`, `findEnclosingSpace` | Code-enforced protection for `source`, `archive`, `.nido/`, optional `template` locks, and symlink escapes |
+| **SHA-256 Source Lineage** | `snapshotSpaceLineage`, `inspectSpaceLineage`, `computeFileSha256`, `recordLineageEntry` | Content-hash freshness (`fresh`, `modified`, `missing`) with nanosecond `BigIntStats` memoization |
+| **Verification Checklists** | `readSpaceChecklist`, `saveSpaceChecklist`, `renderChecklistMarkdown` | Structured requirements tracking (`ok`, `partial`, `missing`, `conflict`, `waiting_external`) with `blocking` flags |
+| **Domain Presets** | `SPACE_PRESETS`, `listSpacePresets`, `isValidPreset` | Starter folder/role/guide scaffolds for `dossier`, `contract`, `accounting`, `hr`, `education`, and `custom` |
+| **Path Safety (`@nido/space/path-safety`)** | `isInsideRoot`, `resolveTargetWithRealAncestor`, `normalizeRelPosix`, `scanSpaceFiles` | Symlink-safe containment checks and POSIX relative-path normalization |
+
+## Domain Starter Presets
+
+| Preset ID | Intended Workflow |
+| :--- | :--- |
+| `dossier` | Regulatory filings, licensing packages, and compliance submissions |
+| `contract` | Contract drafting, redlines, appendices, and signed originals |
+| `accounting` | Financial statements, ledgers, invoices, and reconciliation working papers |
+| `hr` | Recruiting, employment contracts, onboarding records, and HR policies |
+| `education` | Curricula, syllabi, timetables, and accreditation records |
+| `custom` | Minimal clean layout (`01_Drafts`, `02_Templates`, `03_Sources`, `04_Archive`) |
+
+## Documentation & Policies
+
+- **Specification & Security Model:** [SPEC.md](./SPEC.md)
+- **Vulnerability Disclosure:** [SECURITY.md](./SECURITY.md)
+- **Contributing Guide:** [CONTRIBUTING.md](./CONTRIBUTING.md)
+- **License & Attributions:** [LICENSE](./LICENSE) · [NOTICE](./NOTICE)
+
+## Ecosystem
+
+- **[NidoOffice](https://office.nido-holdings.com)** — Local-first AI office suite (`DOCX`, `XLSX`, `PPTX`, `PDF`, `Markdown`, `HTML`) using `@nido/space` for structured Spaces and agent write-boundary protection.
+- **[nidooffice-mcp](https://github.com/stevedat/nidooffice-mcp)** — Open-source (MIT) MCP server for document automation.

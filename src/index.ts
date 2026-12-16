@@ -1,6 +1,6 @@
-export * from './types'
-export * from './path-safety'
-export * from './presets'
+export * from './types.js'
+export * from './path-safety.js'
+export * from './presets.js'
 export {
   isApprovedSpaceFolder,
   isSafeNidoChild,
@@ -13,25 +13,25 @@ export {
   readSpaceManifest,
   resolveBaseEnabled,
   resolveEffectiveRole,
-} from './manifest'
+} from './manifest.js'
 export {
   readSpaceChecklist,
   renderChecklistMarkdown,
   saveSpaceChecklist,
-} from './checklist'
+} from './checklist.js'
 export {
   computeFileSha256,
   inspectSpaceLineage,
   readSpaceLineage,
   renderLineageTsv,
   saveSpaceLineage,
-} from './lineage'
+} from './lineage.js'
 export {
   assertSpaceWriteAllowed,
   evaluateSpaceWriteBoundary,
   isProtectedSpaceSource,
   resolveSpaceOutputDir,
-} from './write-boundary'
+} from './write-boundary.js'
 export {
   describeSpaceFolder,
   findEnclosingSpace,
@@ -42,4 +42,4 @@ export {
   saveSpaceGuide,
   saveSpaceManifest,
   snapshotSpaceLineage,
-} from './space'
+} from './space.js'

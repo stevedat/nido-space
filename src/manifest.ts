@@ -1,7 +1,7 @@
 import { existsSync, lstatSync, readFileSync, statSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
-import { isInsideRoot, normalizeRelPosix, realOrResolved } from './path-safety'
-import { isValidPreset } from './presets'
+import { isInsideRoot, normalizeRelPosix, realOrResolved } from './path-safety.js'
+import { isValidPreset } from './presets.js'
 import {
   NIDO_DIR,
   SPACE_GUIDE_FILE,
@@ -14,7 +14,7 @@ import {
   type SpaceFileRole,
   type SpaceFolderRule,
   type SpaceManifest,
-} from './types'
+} from './types.js'
 
 export function parseKbScope(raw: unknown): KbScope {
   if (!raw || typeof raw !== 'object') return { kind: 'starred' }

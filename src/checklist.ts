@@ -1,8 +1,8 @@
 import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { isApprovedSpaceFolder, isSafeNidoChild } from './manifest'
-import { isInsideRoot, normalizeRelPosix, realOrResolved } from './path-safety'
+import { isApprovedSpaceFolder, isSafeNidoChild } from './manifest.js'
+import { isInsideRoot, normalizeRelPosix, realOrResolved } from './path-safety.js'
 import {
   NIDO_DIR,
   SPACE_CHECKLIST_FILE,
@@ -12,7 +12,7 @@ import {
   type SpaceChecklist,
   type SpaceChecklistItem,
   type SpaceChecklistStatus,
-} from './types'
+} from './types.js'
 
 function isValidChecklistStatus(value: unknown): value is SpaceChecklistStatus {
   return (

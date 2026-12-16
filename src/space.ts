@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { basename, dirname, extname, isAbsolute, join, relative, sep } from 'node:path'
-import { readSpaceChecklist, saveSpaceChecklist } from './checklist'
-import { computeFileSha256, readSpaceLineage, saveSpaceLineage } from './lineage'
+import { readSpaceChecklist, saveSpaceChecklist } from './checklist.js'
+import { computeFileSha256, readSpaceLineage, saveSpaceLineage } from './lineage.js'
 import {
   isApprovedSpaceFolder,
   isSafeNidoChild,
@@ -14,15 +14,15 @@ import {
   readSpaceManifest,
   resolveBaseEnabled,
   resolveEffectiveRole,
-} from './manifest'
+} from './manifest.js'
 import {
   isHiddenEntry,
   isInsideRoot,
   normalizeRelPosix,
   realOrResolved,
   scanSpaceFiles,
-} from './path-safety'
-import { isValidPreset, SPACE_PRESETS } from './presets'
+} from './path-safety.js'
+import { isValidPreset, SPACE_PRESETS } from './presets.js'
 import {
   NIDO_DIR,
   SPACE_GUIDE_FILE,
@@ -42,7 +42,7 @@ import {
   type SpaceManifest,
   type SpaceManifestPatch,
   type SpacePresetId,
-} from './types'
+} from './types.js'
 
 export function inspectLocalSpace(
   folderPath: string,
