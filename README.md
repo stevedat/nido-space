@@ -93,11 +93,11 @@ assertSpaceWriteAllowed(`${spaceDir}/01_Van_ban_cho_ky/draft.docx`, approvedRoot
 
 | Area | Primary Exports | Purpose |
 | :--- | :--- | :--- |
-| **Space Inspection & Init** | `inspectLocalSpace`, `initLocalSpaceFromPreset`, `initLocalSpace`, `updateLocalSpace` | Non-destructively initialize, inspect, and update `.nido/space.json` & `.nido/guide.md` |
-| **Write-Boundary Guard** | `evaluateSpaceWriteBoundary`, `assertSpaceWriteAllowed`, `findEnclosingSpace` | Code-enforced protection for `source`, `archive`, `.nido/`, optional `template` locks, and symlink escapes |
-| **SHA-256 Source Lineage** | `snapshotSpaceLineage`, `inspectSpaceLineage`, `computeFileSha256`, `recordLineageEntry` | Content-hash freshness (`fresh`, `modified`, `missing`) with nanosecond `BigIntStats` memoization |
+| **Space Inspection & Init** | `inspectLocalSpace`, `initLocalSpaceFromPreset`, `saveSpaceManifest`, `saveSpaceGuide`, `describeSpaceFolder` | Non-destructively initialize, inspect, and update `.nido/space.json` & `.nido/guide.md` |
+| **Write-Boundary Guard** | `evaluateSpaceWriteBoundary`, `assertSpaceWriteAllowed`, `isProtectedSpaceSource`, `findEnclosingSpace` | Code-enforced protection for `source`, `archive`, `.nido/`, optional `template` locks, and symlink escapes |
+| **SHA-256 Source Lineage** | `snapshotSpaceLineage`, `inspectSpaceLineage`, `computeFileSha256`, `readSpaceLineage`, `renderLineageTsv` | Content-hash freshness (`fresh`, `modified`, `missing`) with nanosecond `BigIntStats` memoization |
 | **Verification Checklists** | `readSpaceChecklist`, `saveSpaceChecklist`, `renderChecklistMarkdown` | Structured requirements tracking (`ok`, `partial`, `missing`, `conflict`, `waiting_external`) with `blocking` flags |
-| **Domain Presets** | `SPACE_PRESETS`, `listSpacePresets`, `isValidPreset` | Starter folder/role/guide scaffolds for `dossier`, `contract`, `accounting`, `hr`, `education`, and `custom` |
+| **Domain Presets** | `SPACE_PRESETS`, `isValidPreset` | Starter folder/role/guide scaffolds for `dossier`, `contract`, `accounting`, `hr`, `education`, and `custom` |
 | **Path Safety (`@nido/space/path-safety`)** | `isInsideRoot`, `resolveTargetWithRealAncestor`, `normalizeRelPosix`, `scanSpaceFiles` | Symlink-safe containment checks and POSIX relative-path normalization |
 
 ## Domain Starter Presets
