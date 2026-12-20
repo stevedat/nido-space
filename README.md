@@ -35,11 +35,19 @@ my-project/
 
 `@nido/space` is distributed as a standard ESM package (`dist/*.js` + `dist/*.d.ts`) with **zero runtime dependencies** (`Node >= 22.12.0`).
 
-Install directly from GitHub (pinned to a release tag):
+Install directly from a prebuilt GitHub Release tarball (no `git` or build step required, compatible with `npm ci --ignore-scripts` and Docker):
 
 ```bash
-npm install github:stevedat/nido-space#v0.1.1
+npm install https://github.com/stevedat/nido-space/releases/download/v0.1.2/nido-space-0.1.2.tgz
 ```
+
+Or pin directly to a GitHub tag:
+
+```bash
+npm install github:stevedat/nido-space#v0.1.2
+```
+
+For AI coding agents working with this repository, see [AGENTS.md](./AGENTS.md).
 
 Or develop / test locally:
 

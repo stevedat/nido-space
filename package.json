@@ -1,6 +1,6 @@
 {
   "name": "@nido/space",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "author": "Nido Holdings",
   "type": "module",
@@ -31,6 +31,7 @@
     "NOTICE",
     "README.md",
     "SPEC.md",
+    "AGENTS.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
     "dist"
